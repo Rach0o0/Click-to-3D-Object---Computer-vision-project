@@ -6,8 +6,12 @@ from skimage import io
 from matplotlib import pyplot as plt
 
 #paths
-SCENE = "cubicle"
-SRC = f"../data/{SCENE}/input"
+SCENE = "party"
+SRC = f"../data/{SCENE}/video.mp4"
+
+#SCENE = "cubicle"
+#SRC = f"../data/{SCENE}/input"
+
 FRAMES_dir = f"../data/{SCENE}/frames"
 MASKS_dir = f"../data/{SCENE}/masks"
 OUTPUTS_dir = f"../outputs/{SCENE}"
