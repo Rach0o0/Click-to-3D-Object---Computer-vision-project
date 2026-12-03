@@ -16,6 +16,7 @@ FRAMES_dir = f"../data/{SCENE}/frames"
 MASKS_dir = f"../data/{SCENE}/masks"
 OUTPUTS_dir = f"../outputs/{SCENE}"
 CLICK_file = f"../data/{SCENE}/click.json"
+CLICK_file_move = f"../data/{SCENE}/click_move.json"
 
 #imshow from TDS
 def imshow(
@@ -118,3 +119,9 @@ def save_video(frames, path, fps=30):
     for frame in frames:
         writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))   # opencv writes BGR
     writer.release()
+
+def dilate_mask(mask, size=10) : 
+    #size = how much bigger in pixels
+    kernel = np.ones((size, size), np.uint8)
+    return cv2.dilate(mask.astype(np.uint8), kernel) > 0 
+
